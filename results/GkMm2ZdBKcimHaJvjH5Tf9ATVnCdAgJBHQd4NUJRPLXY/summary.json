@@ -1,0 +1,94 @@
+{
+ "admin_actions": {
+  "actions": 8,
+  "admin_now": "BHgjvfKLmCcyGmm9KZz7YuSjPDN747qamFMRNrGHe3B",
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "RECORDED": 1
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 7
+   }
+  },
+  "chain_head": "6fff4818fa13966fc8a632376756172117573163cc9695f023d067e71ebb62ce"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/GkMm2ZdBKcimHaJvjH5Tf9ATVnCdAgJBHQd4NUJRPLXY/transactions.jsonl.gz",
+  "first_slot": 438963544,
+  "from": "pool creation",
+  "last_slot": 474320602,
+  "transactions": 506
+ },
+ "final_state": {
+  "actual_balances": [
+   6,
+   9
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": [
+   1000,
+   1001
+  ],
+  "weights": null
+ },
+ "final_state_matches_chain": {
+  "differences": {},
+  "not_reconstructed": [
+   "weights"
+  ],
+  "result": "INSUFFICIENT",
+  "snapshot_slot": 474916475
+ },
+ "pool": "GkMm2ZdBKcimHaJvjH5Tf9ATVnCdAgJBHQd4NUJRPLXY",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 198
+   },
+   "COF-POST": {
+    "INSUFFICIENT": 1,
+    "NOT_APPLICABLE": 1,
+    "VERIFIED": 196
+   },
+   "COF-PRICE": {
+    "INSUFFICIENT": 1,
+    "VERIFIED": 197
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 197
+   }
+  },
+  "chain_head": "ae565b044d6d3db2b2f32177da04fbce9a5fb35ede37fdf861f46314c16c2433",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 396,
+   "examples": [],
+   "skipped_truncated_logs": 1
+  },
+  "results": {
+   "INSUFFICIENT": 1,
+   "VERIFIED": 197
+  },
+  "swaps": 198
+ },
+ "undecodable_items": 97,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 0
+ }
+}

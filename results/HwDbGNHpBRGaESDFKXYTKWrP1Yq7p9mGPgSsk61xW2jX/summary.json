@@ -1,0 +1,99 @@
+{
+ "admin_actions": {
+  "actions": 14,
+  "admin_now": "6NAL3YafKj9NPv3bkvdTxph33VGM9ayoJRNaTeBhTAaz",
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "RECORDED": 1,
+    "VERIFIED": 3
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 10
+   }
+  },
+  "chain_head": "33c3184d9c854a5475cf3085d3bf62743d613d8c7ef53a058be8cd4be3e2c90c"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "c03819a042775cd39b0c16dababae78764ace4d687e16ddfb88fe3aeb48effd5",
+ "evidence": {
+  "file": "evidence/HwDbGNHpBRGaESDFKXYTKWrP1Yq7p9mGPgSsk61xW2jX/transactions.jsonl.gz",
+  "first_slot": 452290026,
+  "from": "pool creation",
+  "last_slot": 474320622,
+  "transactions": 809
+ },
+ "final_state": {
+  "actual_balances": [
+   0,
+   14783,
+   1516639833
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 2000,
+   "max_weight_change_pct": 1000,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 3600
+  },
+  "enabled": true,
+  "last_update": 1791278886,
+  "range_manager": "2fNEZiQDiRwqzmt43Fx142dd8kmH77XF8vHCTyWPnKPi",
+  "virtual_balances": [
+   1847466457,
+   15961442886,
+   17631193259
+  ],
+  "weights": [
+   2500,
+   2500,
+   5000
+  ]
+ },
+ "final_state_matches_chain": {
+  "differences": {},
+  "result": "VERIFIED",
+  "snapshot_slot": 474918290
+ },
+ "pool": "HwDbGNHpBRGaESDFKXYTKWrP1Yq7p9mGPgSsk61xW2jX",
+ "range_manager_updates": 3,
+ "rejected_by_program": [],
+ "results": {
+  "VERIFIED": 3
+ },
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 646
+   },
+   "COF-POST": {
+    "INSUFFICIENT": 1,
+    "NOT_APPLICABLE": 1,
+    "VERIFIED": 644
+   },
+   "COF-PRICE": {
+    "VERIFIED": 646
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 646
+   }
+  },
+  "chain_head": "5423965832b1de037675018fcde791a35ee562d00c7c7e83ea2b6b411e9efdaf",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 1293,
+   "examples": [],
+   "skipped_truncated_logs": 1
+  },
+  "results": {
+   "INSUFFICIENT": 1,
+   "VERIFIED": 645
+  },
+  "swaps": 646
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 0
+ }
+}

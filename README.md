@@ -1,0 +1,135 @@
+> 📈 **free trading signals — daily picks** — [subscribe here](https://194-242-56-10.sslip.io/m/gh)
+
+# Gravit × Coffer — independent verification of programmable liquidity
+
+**Experiments C-01 (profiles `COFFER-RM-01`, `COFFER-SWAP-01`) and C-02 (public metrics) · status: research, read-only**
+
+On Solana, [Coffer](https://docs.coffer.so) pools can be directed by a **range manager**: an external actor, often automated, that adjusts virtual balances and token weights. The pool admin declares an envelope within which the manager must operate: how much it may change per update, how often it may act, and which leverage band it must respect.
+
+This repository checks—independently of Coffer and after the fact—that every actual range-manager transition on chain stayed within the policy that was in effect at that moment. It uses only the Solana ledger. It does not use the Coffer API or router, which are indexing and presentation layers rather than evidence. Nothing in Coffer has to change.
+
+> The question is not “Is this smart contract secure?”—that is what an audit answers—but “Did this autonomous actor do what its declared policy allows, and can anyone re-check it?”
+
+This is **not a security audit** of Coffer and makes no claim about the safety of its code.
+
+## What is checked
+
+For every successful `range_manager_update` of a pool, in ledger order:
+
+| ID | Obligation |
+|---|---|
+| COF-AUTH | the signer is the configured range manager, and the manager is enabled |
+| COF-STATE | the pre-state the manager declared (`expected_current`) equals the state reconstructed independently from the ledger |
+| COF-VB | each changed virtual balance moved by at most `max_vb_change_pct` of its current value (where actual reserves are positive) |
+| COF-WT | resulting weights lie in [100, 9900] bps and sum to 10000; each change is at most `max_weight_change_pct` **of the current value** |
+| COF-LEV | after the update every live token stays within `min_leverage_bps ≤ virtual / actual ≤ max_leverage_bps` |
+| COF-INT | at least `min_update_interval_secs` passed since the previous successful update |
+
+Each obligation is `VERIFIED`, `INVALID`, `NOT_APPLICABLE`, `INSUFFICIENT` (data missing) or `CONFLICTING` (declared and reconstructed state disagree). Definitions follow the program's own interface description (IDL `cubic_pool` 0.5.1, shipped in the MIT-licensed `@coffer_so/sdk` 1.3
+from the ledger. Token amounts are on-chain facts; USD values use Jupiter's public price API,
+recorded raw next to each result. A price feed is not on-chain evidence, and the result says so.
+
+## Program upgrade v6.1 (update of 28 Nov 2026)
+
+On 26 November 2026, 22:42 UTC, Coffer upgraded the main program in place to contract version v6.1:
+27 pools were migrated to the 2304-byte layout (`migrate_pool_layout_v61`) and the virtual balances of
+two pools were multiplied by one factor (`rescale_virtual_balances`, through the protocol authority).
+The new interface (IDL `coffer_pool`, shipped in the MIT-licensed `@coffer_so/sdk` 2.0.0, vendored as
+`coffer_pool-v6.1-sdk2.0.0.json` with its licence) is used only for discriminators IDL 0.5.1 does not
+know, so every earlier result is unchanged. Balances after the upgrade follow the V2 events; the price
+and fee formula of v6.1 swaps is not yet re-computed, and the report counts these swaps separately.
+When a truncated log leaves the balances unknown, the comparison with the chain is `INSUFFICIENT`.
+
+## RWA index pools (C-03, first replay, 26 Oct 2026)
+
+Coffer's RWA index pools run contract version v6 under a new program,
+`6DhW1Ek5WLJSnFSpBBGYeVRbRiWtCXHbqyGJ6LcVZgH9`. Its interface (IDL `cubic_pool` 0.5.1 from the
+MIT-licensed `coffer-so/sdk`, branch `feature/sdk-v6`, vendored as `cubic_pool-0.5.1-v6.json`) adds
+trailing event fields (swap transfer fees, pool id, minimum leverage). The program, and with it
+the IDL, is taken from each pool's account snapshot. Coffer confirmed two live v6 indexes, xStocks5 (`HGbQ…`) and
+BigTech (`Eyf6…`); `4nKu…` is not listed in the app. Three pools exist on the program:
+
+| Pool | Tokens | History | Result |
+|---|---|---|---|
+| `HGbQ74sgfvyhyEBgPwtKBge2HFcnZbHXTCSA2QdBTHA3` | NVDAx, GOOGLx, TSLAx, MSTRx, CRCLx | 2 liquidity adds, 5 swaps, pool admin transfer | 5 swaps VERIFIED, 20 reserve checks VERIFIED, final state matches chain |
+| `4nKuFAyLARPCmSNZzdU3K9X4tfy3XvaZbQ4iqzKSx4Ta` | NVDAx, GOOGLx, TSLAx, MSTRx, CRCLx | no liquidity, enabled/disabled 4 times | final state matches chain |
+| `Eyf6zRCBt98kEYoRUr1ZhgkHA1FjEkDC2ot4ySnvWMKq` | NVDAx, GOOGLx, METAx, MSFTx, TSLAx, AMZNx | 2 liquidity adds, no swaps yet | 12 reserve checks VERIFIED, final state matches chain |
+
+These pools run on contracts that Coffer marks as not yet audited. This replay is not an audit;
+it checks that what happened on chain agrees with the pool's own rules.
+
+## All indexes and admin actions (C-03, 27 Oct 2026)
+
+Every pool of both programs is now covered: 43 on v5 (`8iQtGj9mcUfFUGaiCpPy89swC3s8YTC8FhVZWfgeZhwu`)
+and 3 on v6, 30,632 transactions in total, all results in [REPORT.md](REPORT.md).
+
+- Evidence: full history from pool creation for every pool, except the six busiest
+  (`AL4y…` stable1, `CSgr…` memes, `6Njp…` 3pool3x, `EFfV…` CubeePool, `5dDe…` QuoteMemo,
+  `3Yix…` bitcoin), which are covered as one contiguous window from 11 Sep 2026 to 26 Oct 2026.
+  The public RPC serves about one transaction per second; their earlier history is not covered.
+- Swaps: 25,696 re-computed, 25,692 VERIFIED, 4 INSUFFICIENT, none INVALID. Solana cuts a transaction's
+  logs when they exceed its size limit, and the cut part is stored nowhere. Where the pool state after
+  a cut was lost, the next swap's pre-state is rebuilt from its own PoolStateLog and accepted only if it
+  matches every vault's token balance before the transaction; a swap whose own PoolStateLog was cut is
+  checked against the vault balances after it. The remaining 4 are swaps inside truncated transactions
+  with several pool operations or no known prior state.
+- Vault balance = LP reserves + protocol fees: 62,620 of 62,620 checks VERIFIED.
+- 16 early v5 pools (May 2026, inactive since) were never migrated to the v5 account layout
+  (1,154 instead of 1,683 bytes), and several pools were created by an earlier program version
+  whose events IDL 0.5.1 cannot decode. Their final-state comparison is `INSUFFICIENT`: a gap,
+  not a disagreement.
+
+Admin actions, profile COFFER-ADM-01 ([coffer_verify/admin.py](coffer_verify/admin.py)), written to
+`results/<pool>/admin.jsonl`:
+
+| ID | Obligation | Result |
+|---|---|---|
+| COF-ADM-AUTH | a pool admin action is signed by the pool admin in office at that moment | 10 VERIFIED, 1 INSUFFICIENT (evidence starts after creation), 40 pool creations recorded |
+| COF-ADM-XFER | an admin transfer is accepted only by the admin named when it was initiated | 3 VERIFIED |
+| COF-ADM-DEBUG | no debug or withdrawal function (`debug_withdraw_liquidity`, `withdraw_sol`) touched a pool | 0 calls |
+| COF-ADM-PROTO | protocol actions through the config authority (fees, enable/disable, fee collection) | 115 RECORDED, listed with signer, not judged |
+
+Next: a continuous observer with alerts.
+
+```bash
+python3 -m coffer_verify.run verify HGbQ74sgfvyhyEBgPwtKBge2HFcnZbHXTCSA2QdBTHA3   # program taken from evidence/<pool>/account.json
+```
+
+## A second operator
+
+See [OPERATORS.md](OPERATORS.md): re-run, sign, and let the Gravit Verifier decide. Two
+independent operators make a Verified Fact; Coffer's own signature is recorded as the verified
+party's acknowledgement, not as independent evidence.
+
+## Reproduce
+
+```bash
+python3 -m coffer_verify.run verify <POOL>   # from the committed evidence only, no network
+python3 -m pytest -q                         # adversarial cases
+python3 -m coffer_verify.run fetch <POOL>    # optional: re-download evidence from Solana
+```
+
+`evidence/<pool>/transactions.jsonl.gz` holds every transaction of the pool, as returned by
+Solana `getTransaction`. `results/<pool>/records.jsonl` holds one verification record per
+transition, hash-chained (each entry carries the hash of the previous one), and
+`summary.json` the totals. CI regenerates the results from the evidence and fails if a single
+byte differs.
+
+## Limits (stated plainly)
+
+- Rules are bound to program version 0.5.1. Events of earlier program versions do not decode
+  with this IDL and are counted as `undecodable_items`, not guessed.
+- The exact integer rounding of the on-chain checks is not published; comparisons here are
+  exact rational ones. A transition exactly at a cap boundary could differ by one unit.
+- One checker is one opinion. In Gravit terms this gives a *Probabilistic Assessment*; a
+  *Verified Fact* needs a second, independent operator to re-run the check and sign the result.
+- Not covered yet: emergency governance state machine; add/remove liquidity amounts; the
+  sell-off window is re-synchronised (not modelled) after liquidity changes.
+
+
+---
+
+### 📡 Daily signals
+
+- free trading signals — daily picks → https://194-242-56-10.sslip.io/m/gh
+- [Get the picks →](https://194-242-56-10.sslip.io/m/gh)

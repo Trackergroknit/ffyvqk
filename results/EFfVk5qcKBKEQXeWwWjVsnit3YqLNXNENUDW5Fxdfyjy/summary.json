@@ -1,0 +1,93 @@
+{
+ "admin_actions": {
+  "actions": 6,
+  "admin_now": null,
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-PROTO": {
+    "RECORDED": 6
+   }
+  },
+  "chain_head": "4fac57030e054de6dc6aed439c14d3e7e5cdf08e7a3cc9195cf7bf6903ef5480"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/EFfVk5qcKBKEQXeWwWjVsnit3YqLNXNENUDW5Fxdfyjy/transactions.jsonl.gz",
+  "first_slot": 446647677,
+  "from": 1789164000,
+  "last_slot": 475042552,
+  "transactions": 5008
+ },
+ "final_state": {
+  "actual_balances": [
+   27853711728,
+   10509477503,
+   1244933169,
+   1238024068
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": [
+   70197206633,
+   53462990856,
+   4969051994,
+   4971623588
+  ],
+  "weights": [
+   2500,
+   2500,
+   2500,
+   2500
+  ]
+ },
+ "final_state_matches_chain": {
+  "detail": "evidence starts after pool creation; no full replay",
+  "result": "NOT_APPLICABLE"
+ },
+ "pool": "EFfVk5qcKBKEQXeWwWjVsnit3YqLNXNENUDW5Fxdfyjy",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 4817
+   },
+   "COF-POST": {
+    "NOT_APPLICABLE": 4,
+    "VERIFIED": 4813
+   },
+   "COF-PRICE": {
+    "VERIFIED": 4817
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 4817
+   }
+  },
+  "chain_head": "98ee462a8ca9ca8f7ef89b9ba05a5f6afce973208efde452fc6ff18575bbc3cd",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 9652,
+   "examples": [],
+   "skipped_truncated_logs": 3
+  },
+  "results": {
+   "VERIFIED": 4817
+  },
+  "swaps": 4817
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 179
+ }
+}

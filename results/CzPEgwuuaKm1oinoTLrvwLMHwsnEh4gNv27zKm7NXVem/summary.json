@@ -1,0 +1,98 @@
+{
+ "admin_actions": {
+  "actions": 9,
+  "admin_now": "4vPXU53SbsgsDjcpS4T2UQvsZShZcEEMTSvjxoTHUKRn",
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "RECORDED": 1,
+    "VERIFIED": 1
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 7
+   }
+  },
+  "chain_head": "8ec1ad6356ef8103e0c3b99623684abfd883e8360d7a85b5c52366297cac8cce"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/CzPEgwuuaKm1oinoTLrvwLMHwsnEh4gNv27zKm7NXVem/transactions.jsonl.gz",
+  "first_slot": 452276481,
+  "from": "pool creation",
+  "last_slot": 474742423,
+  "transactions": 2278
+ },
+ "final_state": {
+  "actual_balances": [
+   0,
+   1425327750,
+   12661968705738
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": [
+   1348736823,
+   12889590750,
+   85397996861855
+  ],
+  "weights": [
+   2500,
+   2500,
+   5000
+  ]
+ },
+ "final_state_matches_chain": {
+  "differences": {},
+  "result": "VERIFIED",
+  "snapshot_slot": 474779037
+ },
+ "pool": "CzPEgwuuaKm1oinoTLrvwLMHwsnEh4gNv27zKm7NXVem",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 1509
+   },
+   "COF-POST": {
+    "INSUFFICIENT": 12,
+    "NOT_APPLICABLE": 9,
+    "VERIFIED": 1488
+   },
+   "COF-PRICE": {
+    "INSUFFICIENT": 12,
+    "VERIFIED": 1497
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 1497
+   }
+  },
+  "chain_head": "d2c672a67c2c3c403a1fa01d69d2548a45a49e344f368e413f68ed195169735e",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 2988,
+   "examples": [],
+   "skipped_truncated_logs": 22
+  },
+  "results": {
+   "INSUFFICIENT": 12,
+   "VERIFIED": 1497
+  },
+  "swaps": 1509
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 20
+ }
+}

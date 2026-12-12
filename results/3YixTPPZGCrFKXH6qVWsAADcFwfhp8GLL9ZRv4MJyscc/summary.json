@@ -1,0 +1,96 @@
+{
+ "admin_actions": {
+  "actions": 8,
+  "admin_now": null,
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "INSUFFICIENT": 1
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 7
+   }
+  },
+  "chain_head": "e91a0b8e007b23fed8df4e15e17ed98aadefc188520eb281a4a617aab6218e9e"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/3YixTPPZGCrFKXH6qVWsAADcFwfhp8GLL9ZRv4MJyscc/transactions.jsonl.gz",
+  "first_slot": 446812733,
+  "from": 1789164000,
+  "last_slot": 474320517,
+  "transactions": 4498
+ },
+ "final_state": {
+  "actual_balances": [
+   3203453,
+   113,
+   456,
+   131
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": [
+   2899075252,
+   2935204353,
+   2232242236,
+   892700177
+  ],
+  "weights": [
+   3250,
+   3250,
+   2500,
+   1000
+  ]
+ },
+ "final_state_matches_chain": {
+  "detail": "evidence starts after pool creation; no full replay",
+  "result": "NOT_APPLICABLE"
+ },
+ "pool": "3YixTPPZGCrFKXH6qVWsAADcFwfhp8GLL9ZRv4MJyscc",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 1726
+   },
+   "COF-POST": {
+    "NOT_APPLICABLE": 2,
+    "VERIFIED": 1724
+   },
+   "COF-PRICE": {
+    "VERIFIED": 1726
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 1726
+   }
+  },
+  "chain_head": "2ce1f8f4c33861c8b5b51cdaf669cbb0ffbb3bac42c489774669f59fc24a4084",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 14508,
+   "examples": [],
+   "skipped_truncated_logs": 1
+  },
+  "results": {
+   "VERIFIED": 1726
+  },
+  "swaps": 1726
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 0
+ }
+}

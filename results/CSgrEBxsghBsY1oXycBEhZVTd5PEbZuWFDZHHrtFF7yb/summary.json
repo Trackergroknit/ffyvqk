@@ -1,0 +1,112 @@
+{
+ "admin_actions": {
+  "actions": 6,
+  "admin_now": null,
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-PROTO": {
+    "RECORDED": 6
+   }
+  },
+  "chain_head": "6688db7cbef73cfdd5b33695e12e1d03bd2fc087ec9eb6c1066e9c0e89ae24b7"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/CSgrEBxsghBsY1oXycBEhZVTd5PEbZuWFDZHHrtFF7yb/transactions.jsonl.gz",
+  "first_slot": 446279593,
+  "from": 1789164000,
+  "last_slot": 474726905,
+  "transactions": 9723
+ },
+ "final_state": {
+  "actual_balances": [
+   215127299,
+   8050426588,
+   276683048,
+   1718870082666,
+   0,
+   485171917,
+   17385973620424,
+   2046661397,
+   73984369441
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 500,
+   "max_weight_change_pct": 500,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 60
+  },
+  "enabled": true,
+  "last_update": 0,
+  "range_manager": "6NAL3YafKj9NPv3bkvdTxph33VGM9ayoJRNaTeBhTAaz",
+  "virtual_balances": [
+   1891053151,
+   21133913134,
+   2448984424,
+   2558936103975,
+   496696262,
+   701090106,
+   28075896273027,
+   4304172591,
+   119545272366
+  ],
+  "weights": [
+   2500,
+   2000,
+   800,
+   800,
+   800,
+   800,
+   800,
+   800,
+   700
+  ]
+ },
+ "final_state_matches_chain": {
+  "detail": "evidence starts after pool creation; no full replay",
+  "result": "NOT_APPLICABLE"
+ },
+ "pool": "CSgrEBxsghBsY1oXycBEhZVTd5PEbZuWFDZHHrtFF7yb",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 9610
+   },
+   "COF-POST": {
+    "INSUFFICIENT": 11,
+    "NOT_APPLICABLE": 21,
+    "VERIFIED": 9578
+   },
+   "COF-PRICE": {
+    "INSUFFICIENT": 11,
+    "VERIFIED": 9599
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 8803,
+    "VERIFIED": 796
+   }
+  },
+  "chain_head": "fde2ba824bc1d0a2d013fcf424e7066af2459299a35741396ac794a38b9dcfe7",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 19193,
+   "examples": [],
+   "skipped_truncated_logs": 31
+  },
+  "results": {
+   "INSUFFICIENT": 11,
+   "VERIFIED": 9599
+  },
+  "swaps": 9610
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 104
+ }
+}

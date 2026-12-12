@@ -1,0 +1,70 @@
+{
+ "admin_actions": {
+  "actions": 7,
+  "admin_now": "6NAL3YafKj9NPv3bkvdTxph33VGM9ayoJRNaTeBhTAaz",
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "RECORDED": 1
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 6
+   }
+  },
+  "chain_head": "22817991ed50e8c9cf56db320b01c97a05ae36df9d4911205541baa92a853567"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/9V9MkHqG1oiCho4WCoPvXmtZbsMHWd37Cy58zfchopFk/transactions.jsonl.gz",
+  "first_slot": 422360000,
+  "from": "pool creation",
+  "last_slot": 474320573,
+  "transactions": 8
+ },
+ "final_state": {
+  "actual_balances": null,
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": null,
+  "weights": null
+ },
+ "final_state_matches_chain": {
+  "differences": {},
+  "not_reconstructed": [
+   "actual_balances",
+   "virtual_balances",
+   "weights"
+  ],
+  "result": "INSUFFICIENT",
+  "snapshot_slot": 474722029
+ },
+ "pool": "9V9MkHqG1oiCho4WCoPvXmtZbsMHWd37Cy58zfchopFk",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {},
+  "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 0,
+   "examples": []
+  },
+  "results": {},
+  "swaps": 0
+ },
+ "undecodable_items": 2,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 0
+ }
+}

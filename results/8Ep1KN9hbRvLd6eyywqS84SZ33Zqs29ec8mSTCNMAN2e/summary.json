@@ -1,0 +1,96 @@
+{
+ "admin_actions": {
+  "actions": 12,
+  "admin_now": "F7JVJjeHwYndurrd5DBZoaUvqpsDCJnP1yVWMuFjxkoY",
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-AUTH": {
+    "RECORDED": 1,
+    "VERIFIED": 1
+   },
+   "COF-ADM-PROTO": {
+    "RECORDED": 9
+   },
+   "COF-ADM-XFER": {
+    "VERIFIED": 1
+   }
+  },
+  "chain_head": "e460fb26d8eb780481273a6d9c851e9c4a1b2229e3d0a0b25232fffbdf9b2956"
+ },
+ "balances_unknown_after_truncated_log": null,
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/8Ep1KN9hbRvLd6eyywqS84SZ33Zqs29ec8mSTCNMAN2e/transactions.jsonl.gz",
+  "first_slot": 436787936,
+  "from": "pool creation",
+  "last_slot": 474483591,
+  "transactions": 195
+ },
+ "final_state": {
+  "actual_balances": [
+   360437,
+   9729748,
+   383651
+  ],
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 0,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 0
+  },
+  "enabled": false,
+  "last_update": 0,
+  "range_manager": "11111111111111111111111111111111",
+  "virtual_balances": [
+   1801456,
+   49758078,
+   1824670
+  ],
+  "weights": null
+ },
+ "final_state_matches_chain": {
+  "differences": {},
+  "not_reconstructed": [
+   "weights"
+  ],
+  "result": "INSUFFICIENT",
+  "snapshot_slot": 474721372
+ },
+ "pool": "8Ep1KN9hbRvLd6eyywqS84SZ33Zqs29ec8mSTCNMAN2e",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 121
+   },
+   "COF-POST": {
+    "NOT_APPLICABLE": 1,
+    "VERIFIED": 120
+   },
+   "COF-PRICE": {
+    "VERIFIED": 121
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 121
+   }
+  },
+  "chain_head": "c6ab1078801898a46235b527c84779d0bb49c140b5b45bebd6999a24ff0f0cf7",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 254,
+   "examples": []
+  },
+  "results": {
+   "VERIFIED": 121
+  },
+  "swaps": 121
+ },
+ "undecodable_items": 227,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 1
+ }
+}

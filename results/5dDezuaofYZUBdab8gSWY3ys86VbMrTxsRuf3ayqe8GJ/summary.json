@@ -1,0 +1,83 @@
+{
+ "admin_actions": {
+  "actions": 6,
+  "admin_now": null,
+  "alerts": 0,
+  "by_obligation": {
+   "COF-ADM-PROTO": {
+    "RECORDED": 6
+   }
+  },
+  "chain_head": "e5a7c5bc2853446bac9f1033bcfd38d1cd3691ef37948c657933e13e657523ff"
+ },
+ "balances_unknown_after_truncated_log": "55yqvSgbq36dnuvEphkihrKvu9YWGQ2R716NNYpVCAPh9cDh4VoicExWTkc5MR197JitPNm9FrqBaLWXuQATjjCC",
+ "chain_head": "0000000000000000000000000000000000000000000000000000000000000000",
+ "evidence": {
+  "file": "evidence/5dDezuaofYZUBdab8gSWY3ys86VbMrTxsRuf3ayqe8GJ/transactions.jsonl.gz",
+  "first_slot": 446347595,
+  "from": 1789164000,
+  "last_slot": 475042555,
+  "transactions": 5999
+ },
+ "final_state": {
+  "actual_balances": null,
+  "config": {
+   "max_leverage_bps": 0,
+   "max_vb_change_pct": 2000,
+   "max_weight_change_pct": 0,
+   "min_leverage_bps": 0,
+   "min_update_interval_secs": 10
+  },
+  "enabled": true,
+  "last_update": 0,
+  "range_manager": "PooLJDchELHNn4McyqX1vqKyrsTVRugi8DihbSLfsEW",
+  "virtual_balances": null,
+  "weights": [
+   2500,
+   2500,
+   2500,
+   2500
+  ]
+ },
+ "final_state_matches_chain": {
+  "detail": "evidence starts after pool creation; no full replay",
+  "result": "NOT_APPLICABLE"
+ },
+ "pool": "5dDezuaofYZUBdab8gSWY3ys86VbMrTxsRuf3ayqe8GJ",
+ "range_manager_updates": 0,
+ "rejected_by_program": [],
+ "results": {},
+ "swap_verification": {
+  "by_obligation": {
+   "COF-FEE": {
+    "VERIFIED": 5784
+   },
+   "COF-POST": {
+    "NOT_APPLICABLE": 5,
+    "VERIFIED": 5779
+   },
+   "COF-PRICE": {
+    "VERIFIED": 5784
+   },
+   "COF-SURGE": {
+    "NOT_APPLICABLE": 5784
+   }
+  },
+  "chain_head": "19b1e270fee6355b678d52d629f2a314eae667306740daef7f9c30beeaca3a20",
+  "reserve_checks": {
+   "INVALID": 0,
+   "VERIFIED": 11562,
+   "examples": [],
+   "skipped_truncated_logs": 5
+  },
+  "results": {
+   "VERIFIED": 5784
+  },
+  "swaps": 5784
+ },
+ "undecodable_items": 0,
+ "v61": {
+  "continuity_gaps": 0,
+  "swaps_not_recomputed": 208
+ }
+}
